@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>李詩晴｜作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#efefed; --ink:#262626; --sub:#6b6b6b; --line:#d6d6d2;
+  --green:#22cf2a; --green-dk:#159c1b; --card:#fff;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);line-height:1.7;
+  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  overflow-x:hidden;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:20;background:rgba(239,239,237,.9);backdrop-filter:blur(6px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-color:var(--line)}
+nav .wrap{display:flex;gap:28px;align-items:center;height:56px}
+nav .me{font-weight:900;margin-right:auto;opacity:0;transform:translateY(-6px);transition:.4s var(--ease)}
+nav.scrolled .me{opacity:1;transform:none}
+nav a{position:relative;text-decoration:none;font-size:14px;font-weight:500;color:var(--green-dk);letter-spacing:.06em}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--green);transform:scaleX(0);transition:transform .3s var(--ease)}
+nav a:hover::after,nav a.on::after{transform:scaleX(1)}
+
+/* ---------- hero ---------- */
+.hero{min-height:calc(100vh - 56px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:60px 22px 100px}
+.hero .yr{font-family:"Archivo Black",sans-serif;font-size:clamp(22px,3vw,32px);letter-spacing:.12em}
+.hero h1{font-family:"Archivo Black",sans-serif;font-size:clamp(40px,12vw,160px);line-height:1;color:var(--green);letter-spacing:.02em;display:flex;justify-content:center}
+.hero h1 span{display:inline-block;transform:translateY(60%);opacity:0;animation:rise .9s var(--ease) forwards;animation-delay:calc(.25s + var(--i)*.06s)}
+@keyframes rise{to{transform:none;opacity:1}}
+.hero .yr,.hero .tags,.hero .who,.hero .intro,.hero .scroll{opacity:0;animation:fade .8s var(--ease) forwards}
+.hero .yr{animation-delay:.1s}
+.hero .tags{animation-delay:1s}.hero .who{animation-delay:1.25s}.hero .intro{animation-delay:1.45s}.hero .scroll{animation-delay:1.8s}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero .tags{margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.hero .tags span{font-size:15px;padding:4px 14px;border:1px solid var(--ink);border-radius:99px;background:rgba(255,255,255,.4)}
+.hero .tags span::before{content:"# ";color:var(--green-dk);font-weight:700}
+.hero .who{margin-top:34px;font-size:19px;font-weight:700}
+.hero .intro{max-width:640px;margin-top:14px;font-size:16px;line-height:1.9;color:#444;position:relative;z-index:1}
+.hero .who small{font-weight:400;color:var(--sub);margin-left:10px;letter-spacing:.1em}
+.hero svg.curve{position:absolute;left:0;bottom:70px;width:100%;height:180px;pointer-events:none}
+.hero svg.curve path{stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.4s var(--ease) .6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero .scroll{position:absolute;bottom:28px;font-size:12px;letter-spacing:.3em;color:var(--sub);text-decoration:none}
+.hero .scroll::after{content:"";display:block;width:1px;height:28px;background:var(--ink);margin:8px auto 0;animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- sections ---------- */
+section{padding:88px 0}
+.head{text-align:center;margin-bottom:40px}
+.head h2{font-size:30px;font-weight:900;letter-spacing:.08em;display:inline-block;position:relative}
+.head h2::after{content:"";display:block;height:4px;background:var(--green);margin:6px auto 0;width:0;transition:width .8s var(--ease) .2s}
+.head.in h2::after{width:100%}
+.head .en{font-family:"Archivo Black",sans-serif;font-size:12px;letter-spacing:.3em;color:var(--green-dk);display:block;margin-bottom:4px}
+.head p{color:var(--sub);font-size:15px;margin-top:10px}
+.sub-h{text-align:center;font-size:15px;font-weight:700;letter-spacing:.12em;margin:56px 0 18px;color:var(--sub)}
+.sub-h:first-of-type{margin-top:0}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- carousel ---------- */
+.car{position:relative;max-width:1040px;margin:0 auto}
+.car.v{max-width:760px}
+.car .view{overflow:hidden;border-radius:14px;background:var(--card);box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.car .track{display:flex;transition:transform .7s var(--ease)}
+.slide{flex:0 0 100%;display:grid;align-items:center}
+.car.h .slide{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+.car.v .slide{grid-template-columns:330px minmax(0,1fr)}
+.slide video{display:block;width:100%;background:#111}
+.car.h video{aspect-ratio:16/9}
+.car.v video{aspect-ratio:9/16;object-fit:cover}
+.slide .info{padding:32px 40px;opacity:0;transform:translateX(24px);transition:.6s var(--ease) .25s}
+.slide.cur .info{opacity:1;transform:none}
+.slide .kind{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--ink);padding:2px 10px;border-radius:4px}
+.slide h3{font-size:22px;font-weight:900;line-height:1.45;margin-top:12px}
+.slide .src{font-size:13px;color:var(--sub);margin-top:4px}
+.slide .stat{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.slide .stat b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:46px;line-height:1.1;color:var(--green-dk)}
+.slide .stat b small{font-family:"Noto Sans TC";font-weight:900;font-size:22px;margin-left:2px}
+.slide .stat span{font-size:14px;color:var(--ink)}
+.slide .note{font-size:14px;color:var(--sub);margin-top:22px}
+.car .arr{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s;z-index:2}
+.car .arr:hover{background:var(--green-dk);transform:translateY(-50%) scale(1.08)}
+.car .arr.prev{left:-24px}.car .arr.next{right:-24px}
+.car .arr svg{width:18px;height:18px}
+.car .bar{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px}
+.car .bar button{width:9px;height:9px;border:0;border-radius:99px;background:#c9c9c4;cursor:pointer;transition:width .3s,background .3s}
+.car .bar button[aria-current=true]{width:28px;background:var(--green)}
+.car .count{font-family:"Archivo Black",sans-serif;font-size:12px;color:var(--sub);margin-left:10px;letter-spacing:.1em}
+
+/* ---------- covers ---------- */
+.covers{display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
+.covers figure{width:300px;cursor:zoom-in;text-align:center}
+.covers img{width:100%;border-radius:12px;display:block;box-shadow:0 2px 14px rgba(0,0,0,.08);transition:transform .35s var(--ease),box-shadow .35s}
+.covers figure:hover img{transform:translateY(-8px) rotate(-1deg);box-shadow:0 14px 30px rgba(0,0,0,.14)}
+.covers figcaption{font-size:14px;color:var(--sub);margin-top:12px}
+
+/* ---------- design ---------- */
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:48px}
+.tabs button{font:inherit;font-size:15px;font-weight:500;border:1px solid var(--ink);background:transparent;border-radius:99px;padding:7px 22px;cursor:pointer;transition:.25s}
+.tabs button:hover{background:rgba(0,0,0,.05)}
+.tabs button.on{background:var(--ink);color:#fff}
+.panel{display:none}
+.panel.on{display:block;animation:fade .5s var(--ease)}
+.theme{margin:0 auto 72px;text-align:center}
+.theme:last-child{margin-bottom:0}
+.theme h3{font-size:21px;font-weight:900}
+.theme .k{font-size:13px;font-weight:700;color:var(--green-dk);letter-spacing:.06em;margin-top:2px}
+.theme .d{font-size:14px;color:var(--sub);margin-top:4px}
+.pics{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:22px}
+.pics img{display:block;border-radius:8px;cursor:zoom-in;box-shadow:0 2px 12px rgba(0,0,0,.08);transition:transform .35s var(--ease),box-shadow .35s;background:#fff}
+.pics img:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(0,0,0,.14)}
+.pics img{height:var(--h,440px);width:auto;max-width:100%;object-fit:contain}
+.pics img.full{width:100%;max-width:1100px;height:auto}
+.pics:has(img.top){display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1100px;margin-left:auto;margin-right:auto}
+.pics:has(img.top) img{width:100%;height:auto}
+.pics img.top{grid-column:1/-1;justify-self:center;width:46%!important}
+.pics img[alt=社群宣傳貼文]{max-width:560px}
+
+/* ---------- about ---------- */
+.about{max-width:720px;margin:0 auto;text-align:center}
+.about p{font-size:17px;margin-bottom:12px}
+.about .mail{display:inline-block;font-size:22px;color:var(--ink);text-decoration:none;font-weight:700;border-bottom:2px solid var(--green)}
+footer{padding:40px 0 56px;color:var(--sub);font-size:13px;text-align:center}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;background:rgba(15,15,15,.93);display:flex;align-items:center;justify-content:center;z-index:50;padding:56px 80px;opacity:0;pointer-events:none;transition:opacity .3s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:100%;max-height:100%;border-radius:6px;transform:scale(.96);transition:transform .35s var(--ease)}
+.lb.on img{transform:none}
+.lb p{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#ddd;font-size:14px}
+.lb .x,.lb .lp,.lb .ln{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:22px;display:grid;place-items:center}
+.lb .x{top:16px;right:16px}.lb .lp{left:18px;top:50%;transform:translateY(-50%)}.lb .ln{right:18px;top:50%;transform:translateY(-50%)}
+.lb .lp:hover,.lb .ln:hover,.lb .x:hover{background:var(--green-dk)}
+
+@media (max-width:860px){
+  .car.h .slide,.car.v .slide{grid-template-columns:1fr}
+  .car.v video{max-height:70vh}
+  .slide .info{padding:22px 22px 26px}
+  .car .arr.prev{left:6px}.car .arr.next{right:6px}
+  .car .arr{top:30%}
+  .pics img{height:auto;width:100%}
+  nav a{display:none}
+  .lb{padding:56px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 span,.hero .intro,.hero .yr,.hero .tags,.hero .who,.hero .scroll,.reveal,.slide .info{opacity:1;transform:none}
+  .hero svg.curve path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <span class="me">李詩晴</span>
+  <a href="#video">影片剪輯</a><a href="#covers">縮圖</a><a href="#design">平面設計</a><a href="#about">聯絡我</a>
+</div></nav>
+
+<header class="hero">
+  <svg class="curve" viewBox="0 0 1600 180" preserveAspectRatio="none" fill="none"><path d="M-10 150 C 300 20, 560 20, 820 100 S 1300 170, 1610 40" stroke="#22cf2a" stroke-width="2"/></svg>
+  <div class="yr">2021–2026</div>
+  <h1 aria-label="PORTFOLIO"></h1>
+  <div class="tags">
+    <span>影片剪輯</span><span>縮圖設計</span><span>平面設計</span><span>插畫</span><span>AI 協作</span>
+  </div>
+  <div class="who">李詩晴<small>Li Shih-Ching</small></div>
+  <p class="intro">我是李詩晴，具社群內容編輯與多媒體製作經驗，擅長影片剪輯、平面設計與電腦繪圖，熟悉 Premiere、Photoshop 等軟體，並善用 AI 協作優化工作流程。<br>從高中開始關注漫才，喜歡日式搞笑超過七年。</p>
+  <a class="scroll" href="#video">SCROLL</a>
+</header>
+
+<main>
+<section id="video"><div class="wrap">
+  <div class="head reveal"><span class="en">VIDEO</span><h2>影片剪輯</h2></div>
+
+  <div class="sub-h reveal">橫式影片</div>
+  <div class="car h reveal" data-items='[
+    ["Podcast 精華","小球員的夢，志綱怎麼看？","職棒工會｜9 分鐘","podcast"],
+    ["廣告片","小貝思兒童棒球運科營","貝思沛拉｜2026","ad_xiaobeisi"],
+    ["廣告片","打擊訓練營","貝思沛拉｜2026","ad_batting"]]'></div>
+
+  <div class="sub-h reveal">直式短影音</div>
+  <div class="car v reveal" data-items='[
+    ["短影音","POV：當你想給學生下馬威","貝思沛拉｜2026","xiamawei","10.8","萬","次瀏覽（FB＋IG）","約為一般短影音的 15 倍"],
+    ["短影音","平鎮高中 黑豹旗賽前訪談","貝思沛拉｜2026","pingzhen","3.1","萬","IG 觸及","約為一般 Reel 的 15 倍"],
+    ["短影音","陳傑憲 × 總統對談","職棒工會｜2025","chen","45","萬","次 FB 觀看",""],
+    ["短影音","衛星課程 宣傳短片","貝思沛拉｜2026","satellite","","","",""]]'></div>
+</div></section>
+
+<section id="covers"><div class="wrap">
+  <div class="head reveal"><span class="en">THUMBNAIL</span><h2>縮圖設計</h2></div>
+  <div class="covers reveal">
+    <figure data-g="covers"><img src="img/cover_banana.jpg" alt="打香蕉" loading="lazy"><figcaption>打香蕉</figcaption></figure>
+    <figure data-g="covers"><img src="img/cover_doraemon.jpg" alt="決戰！多啦A夢拳" loading="lazy"><figcaption>決戰！多啦A夢拳</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="design"><div class="wrap">
+  <div class="head reveal"><span class="en">GRAPHIC DESIGN</span><h2>平面設計</h2><p>點圖片可放大，放大後可左右切換。</p></div>
+  <div class="tabs reveal" id="tabs"></div>
+  <div id="panels"></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="head reveal"><span class="en">CONTACT</span><h2>聯絡我</h2></div>
+  <div class="about reveal">
+    <a class="mail" href="mailto:lily192425@gmail.com">lily192425@gmail.com</a>
+  </div>
+</div></section>
+</main>
+
+<footer>© 李詩晴 Li Shih-Ching</footer>
+
+<div class="lb" id="lb" aria-hidden="true">
+  <img alt="">
+  <button class="x" aria-label="關閉">×</button>
+  <button class="lp" aria-label="上一張">‹</button>
+  <button class="ln" aria-label="下一張">›</button>
+  <p></p>
+</div>
+
+<script>
+/* ---------- hero letters ---------- */
+const h1=document.querySelector('.hero h1');
+h1.innerHTML=[...'PORTFOLIO'].map((c,i)=>`<span style="--i:${i}" aria-hidden="true">${c}</span>`).join('');
+
+/* ---------- nav ---------- */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>innerHeight*.6),{passive:true});
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+
+/* ---------- carousels ---------- */
+const arrow=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="${d}"/></svg>`;
+document.querySelectorAll('.car').forEach(car=>{
+  const items=JSON.parse(car.dataset.items);
+  car.innerHTML=`<div class="view"><div class="track">${items.map(([kind,title,src,f,n,u,unit,note])=>`
+    <div class="slide">
+      <video controls preload="none" playsinline poster="media/${f}.jpg" src="media/${f}.mp4"></video>
+      <div class="info">
+        <span class="kind">${kind}</span>
+        <h3>${title}</h3>
+        <div class="src">${src}</div>
+        ${n?`<div class="stat"><b>${n}<small>${u}</small></b><span>${unit}</span></div>`:''}
+        ${note?`<div class="note">${note}</div>`:''}
+      </div>
+    </div>`).join('')}</div></div>
+    <button class="arr prev" aria-label="上一支">${arrow('M15 5l-7 7 7 7')}</button>
+    <button class="arr next" aria-label="下一支">${arrow('M9 5l7 7-7 7')}</button>
+    <div class="bar">${items.map((it,i)=>`<button aria-label="第 ${i+1} 支"></button>`).join('')}<span class="count"></span></div>`;
+  const track=car.querySelector('.track'),slides=[...car.querySelectorAll('.slide')],dots=[...car.querySelectorAll('.bar button')],count=car.querySelector('.count');
+  let cur=0;
+  const go=i=>{
+    cur=(i+slides.length)%slides.length;
+    track.style.transform=`translateX(-${cur*100}%)`;
+    slides.forEach((s,j)=>{s.classList.toggle('cur',j===cur);if(j!==cur)s.querySelector('video').pause()});
+    dots.forEach((d,j)=>d.setAttribute('aria-current',j===cur));
+    count.textContent=`${cur+1} / ${slides.length}`;
+  };
+  car.querySelector('.prev').onclick=()=>go(cur-1);
+  car.querySelector('.next').onclick=()=>go(cur+1);
+  dots.forEach((d,i)=>d.onclick=()=>go(i));
+  let sx=null;
+  car.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  car.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));sx=null});
+  go(0);
+});
+// 一次只播一支
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})));
+
+/* ---------- graphic design ---------- */
+const design=[
+ ['social','社群設計',[
+   ['職棒工會 理監事／球員代表群像圖','平面設計｜影像處理','用於官網與社群貼文，共製作第 4–7 屆。',440,[['union_board','第 7 屆理監事團隊'],['union_players','第 7 屆球員代表']]],
+   ['世界棒球經典賽資格賽 認證商品義賣','平面設計','Yahoo! 拍賣廣告欄位 Banner，以及義賣社群宣傳貼文。',460,[['auction_banner','拍賣 Banner','full'],['auction_posts','社群宣傳貼文','full']]],
+ ]],
+ ['story','專題圖文',[
+   ['全世界只有臺灣會為了奪牌放棄基礎國民教育：體育班的歷史','專題撰寫｜圖文製作','資料蒐集、文章撰寫與圖文製作。',520,[['pe_set','體育班的歷史','full']]],
+   ['日本培育運動人才的搖籃：部活動','專題撰寫｜圖文製作','資料蒐集、文章撰寫與圖文製作。',520,[['jp_set','部活動','full']]],
+ ]],
+ ['print','印刷與紀念品',[
+   ['球員工會 金屬徽章與背卡','紀念品設計｜印刷廠商聯絡','職棒、職籃、女足球員工會的徽章製稿與背卡設計。',480,[['badge_1','職棒球員工會'],['badge_2','職籃球員工會'],['badge_3','女足球員工會']]],
+   ['職棒工會 活動總覽手冊','裝幀設計｜印刷廠商聯絡','',360,[['booklet_cover','封面','top'],['booklet_p1','內頁 1'],['booklet_p2','內頁 2'],['booklet_p3','內頁 3']]],
+   ['球員家長陪伴指南','裝幀設計｜插畫｜印刷廠商聯絡','家長教育手冊的插畫與設計。',360,[['parent_cover','封面','top'],['parent_p1','內頁 1'],['parent_p2','內頁 2'],['parent_p3','內頁 3']]],
+ ]],
+ ['illu','插畫',[
+   ['你是哪一種球員？心理測驗','插畫｜排版','球員類型心理測驗的插畫與排版，用於基層球員法治教育。',520,[['quiz_set','你是哪一種球員？','full']]],
+ ]],
+];
+const tabs=document.getElementById('tabs'),panels=document.getElementById('panels');
+tabs.innerHTML=design.map(([id,name],i)=>`<button data-p="${id}" class="${i?'':'on'}">${name}</button>`).join('');
+panels.innerHTML=design.map(([id,,themes],i)=>`<div class="panel ${i?'':'on'}" id="p-${id}">${themes.map(([t,k,d,h,pics],ti)=>`
+  <div class="theme reveal"><h3>${t}</h3><div class="k">${k}</div>${d?`<div class="d">${d}</div>`:''}
+    <div class="pics" style="--h:${h}px">${pics.map(([f,alt,cls])=>`<img src="img/${f}.jpg" alt="${alt}" data-g="${id}-${ti}" ${cls==='full'?'class="full"':''} ${cls==='top'?'class="top"':''} loading="lazy">`).join('')}</div>
+  </div>`).join('')}</div>`).join('');
+tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  panels.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));
+  panels.querySelectorAll('.panel.on .reveal').forEach(el=>el.classList.add('in'));
+});
+
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- lightbox ---------- */
+const lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('p');
+let group=[],gi=0;
+const show=()=>{const im=group[gi];lbImg.src=im.src;lbCap.textContent=im.alt+(group.length>1?`　${gi+1} / ${group.length}`:'');lb.querySelector('.lp').style.display=lb.querySelector('.ln').style.display=group.length>1?'':'none'};
+const open=im=>{const g=im.dataset.g||im.closest('[data-g]')?.dataset.g;group=[...document.querySelectorAll(`img[data-g="${g}"],[data-g="${g}"] img`)];gi=group.indexOf(im);show();lb.classList.add('on');lb.setAttribute('aria-hidden','false')};
+const close=()=>{lb.classList.remove('on');lb.setAttribute('aria-hidden','true')};
+document.addEventListener('click',e=>{
+  const im=e.target.closest('.pics img,.covers img');
+  if(im){open(im);return}
+  if(e.target.closest('.lp')){gi=(gi-1+group.length)%group.length;show();return}
+  if(e.target.closest('.ln')){gi=(gi+1)%group.length;show();return}
+  if(e.target===lb||e.target.closest('.x'))close();
+});
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('on'))return;
+  if(e.key==='Escape')close();
+  if(e.key==='ArrowLeft'&&group.length>1){gi=(gi-1+group.length)%group.length;show()}
+  if(e.key==='ArrowRight'&&group.length>1){gi=(gi+1)%group.length;show()}
+});
+</script>
+</body>
+</html>
